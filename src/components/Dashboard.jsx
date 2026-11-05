@@ -1,7 +1,10 @@
 import { units } from '../data/units';
+import { CHECK_IN_LENGTH, isToday } from '../data/checkIn';
 
-function Dashboard({ progress, levelInfo, onSelectUnit, getUnitAccuracy, getWeakestUnits }) {
+function Dashboard({ progress, levelInfo, onSelectUnit, onStartCheckIn, getUnitAccuracy, getWeakestUnits }) {
   const weakestUnits = getWeakestUnits();
+  const { checkIns } = progress;
+  const checkedInToday = isToday(checkIns.lastDate);
 
   return (
     <div className="dashboard">
@@ -47,6 +50,33 @@ function Dashboard({ progress, levelInfo, onSelectUnit, getUnitAccuracy, getWeak
               : 0}%
           </div>
           <div className="stat-label">Accuracy</div>
+        </div>
+      </div>
+
+      <div className={`check-in-card ${checkedInToday ? 'done' : ''}`}>
+        <div className="check-in-info">
+          <h3>📅 Daily Check-in</h3>
+          {checkedInToday ? (
+            <p>
+              Done for today: <strong>{checkIns.lastCorrect}/{checkIns.lastTotal}</strong> correct.
+              Come back tomorrow to keep your check-in streak going.
+            </p>
+          ) : (
+            <p>
+              {CHECK_IN_LENGTH} quick questions mixed from the units you've studied, weighted toward your weakest areas.
+            </p>
+          )}
+        </div>
+        <div className="check-in-side">
+          <div className="check-in-streak">
+            <span className="check-in-streak-value">{checkIns.streak}</span>
+            <span className="check-in-streak-label">check-in streak</span>
+          </div>
+          {!checkedInToday && (
+            <button className="btn btn-primary" onClick={onStartCheckIn}>
+              Start Check-in →
+            </button>
+          )}
         </div>
       </div>
 
@@ -141,6 +171,7 @@ function Dashboard({ progress, levelInfo, onSelectUnit, getUnitAccuracy, getWeak
                 quiz_veteran: '🏆',
                 century: '💪',
                 historian: '📜',
+                check_in_5: '📅',
                 expert: '🎓'
               };
               return (

@@ -22,6 +22,7 @@ const defaultProgress = {
     8: { quizzesTaken: 0, correct: 0, total: 0, flashcardsStudied: 0 },
     9: { quizzesTaken: 0, correct: 0, total: 0, flashcardsStudied: 0 }
   },
+  checkIns: { completed: 0, streak: 0, lastDate: null, lastCorrect: 0, lastTotal: 0 },
   questionHistory: {} // Track individual question performance
 };
 
@@ -35,6 +36,7 @@ const achievements = [
   { id: 'quiz_veteran', name: 'Quiz Veteran', description: 'Complete 10 quizzes', icon: '🏆', xp: 150 },
   { id: 'century', name: 'Century Club', description: 'Answer 100 questions', icon: '💪', xp: 200 },
   { id: 'historian', name: 'Historian', description: 'Reach level 5', icon: '📜', xp: 250 },
+  { id: 'check_in_5', name: 'Daily Habit', description: 'Complete 5 daily check-ins', icon: '📅', xp: 100 },
   { id: 'expert', name: 'AP Expert', description: 'Reach level 10', icon: '🎓', xp: 500 }
 ];
 
@@ -113,6 +115,9 @@ export function useProgress() {
           break;
         case 'historian':
           unlocked = calculateLevel(newProgress.xp).level >= 5;
+          break;
+        case 'check_in_5':
+          unlocked = newProgress.checkIns.completed >= 5;
           break;
         case 'expert':
           unlocked = calculateLevel(newProgress.xp).level >= 10;
@@ -209,6 +214,55 @@ export function useProgress() {
     });
   };
 
+  // results: [{ unit, correct }] — one entry per check-in question
+  const recordCheckIn = (results) => {
+    const correct = results.filter(r => r.correct).length;
+    const total = results.length;
+    const xpEarned = correct * 10 + 20;
+    const newStreak = updateStreak();
+
+    const lastCheckIn = progress.checkIns.lastDate ? new Date(progress.checkIns.lastDate).toDateString() : null;
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const checkInStreak = lastCheckIn === new Date().toDateString()
+      ? progress.checkIns.streak
+      : lastCheckIn === yesterday.toDateString() ? progress.checkIns.streak + 1 : 1;
+
+    setProgress(prev => {
+      const unitProgress = { ...prev.unitProgress };
+      results.forEach(({ unit, correct: isCorrect }) => {
+        unitProgress[unit] = {
+          ...unitProgress[unit],
+          correct: unitProgress[unit].correct + (isCorrect ? 1 : 0),
+          total: unitProgress[unit].total + 1
+        };
+      });
+
+      const newProgress = {
+        ...prev,
+        totalQuestionsAnswered: prev.totalQuestionsAnswered + total,
+        correctAnswers: prev.correctAnswers + correct,
+        streakDays: newStreak,
+        lastStudyDate: new Date().toISOString(),
+        xp: prev.xp + xpEarned,
+        unitProgress,
+        checkIns: {
+          completed: prev.checkIns.completed + 1,
+          streak: checkInStreak,
+          lastDate: new Date().toISOString(),
+          lastCorrect: correct,
+          lastTotal: total
+        }
+      };
+
+      const { achievements: newAchievements, bonusXp } = checkAchievements(newProgress);
+      newProgress.achievements = newAchievements;
+      newProgress.xp += bonusXp;
+
+      return newProgress;
+    });
+  };
+
   const resetProgress = () => {
     setProgress(defaultProgress);
     localStorage.removeItem(STORAGE_KEY);
@@ -243,6 +297,7 @@ export function useProgress() {
     newAchievement,
     recordQuizResult,
     recordFlashcardStudy,
+    recordCheckIn,
     resetProgress,
     getOverallAccuracy,
     getUnitAccuracy,

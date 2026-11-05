@@ -11,12 +11,15 @@ function pickQuestions(unitId) {
   return shuffled.slice(0, Math.min(QUIZ_LENGTH, shuffled.length));
 }
 
-function Quiz({ unitId, onComplete, onBack }) {
+// When checkInQuestions is given, runs as the daily mixed check-in instead of a unit quiz
+function Quiz({ unitId, checkInQuestions, onComplete, onBack }) {
+  const isCheckIn = !!checkInQuestions;
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [showResult, setShowResult] = useState(false);
   const [score, setScore] = useState(0);
-  const [quizQuestions, setQuizQuestions] = useState(() => pickQuestions(unitId));
+  const [quizQuestions, setQuizQuestions] = useState(() => checkInQuestions || pickQuestions(unitId));
+  const [results, setResults] = useState([]);
   const [quizComplete, setQuizComplete] = useState(false);
   const [streak, setStreak] = useState(0);
   const [showStreak, setShowStreak] = useState(false);
@@ -29,6 +32,7 @@ function Quiz({ unitId, onComplete, onBack }) {
     setShowResult(true);
 
     const isCorrect = index === quizQuestions[currentQuestion].correct;
+    setResults([...results, { unit: quizQuestions[currentQuestion].unit, correct: isCorrect }]);
 
     if (isCorrect) {
       setScore(score + 1);
@@ -74,7 +78,7 @@ function Quiz({ unitId, onComplete, onBack }) {
       }
 
       // score already includes this question (updated in handleAnswer)
-      onComplete(unitId, score, quizQuestions.length);
+      onComplete(unitId, score, quizQuestions.length, results);
     }
   };
 
@@ -110,7 +114,7 @@ function Quiz({ unitId, onComplete, onBack }) {
       <div className="quiz-container">
         <div className="quiz-complete">
           <div className="result-emoji">{emoji}</div>
-          <h2>Quiz Complete!</h2>
+          <h2>{isCheckIn ? 'Check-in Complete!' : 'Quiz Complete!'}</h2>
           <div className="final-score">
             <span className="score-number">{finalScore}</span>
             <span className="score-divider">/</span>
@@ -119,22 +123,24 @@ function Quiz({ unitId, onComplete, onBack }) {
           <div className="percentage">{percentage}%</div>
           <p className="result-message">{message}</p>
           <div className="xp-earned">
-            +{finalScore * 10 + (percentage === 100 ? 25 : 0)} XP earned!
+            +{isCheckIn ? finalScore * 10 + 20 : finalScore * 10 + (percentage === 100 ? 25 : 0)} XP earned!
           </div>
+          {isCheckIn && <p className="result-message">Come back tomorrow for your next check-in.</p>}
           <div className="quiz-complete-actions">
-            <button className="btn btn-primary" onClick={() => {
+            {!isCheckIn && <button className="btn btn-primary" onClick={() => {
               setCurrentQuestion(0);
               setSelectedAnswer(null);
               setShowResult(false);
               setScore(0);
               setQuizComplete(false);
               setStreak(0);
+              setResults([]);
               setQuizQuestions(pickQuestions(unitId));
             }}>
               Try Again
-            </button>
+            </button>}
             <button className="btn btn-secondary" onClick={onBack}>
-              Back to Units
+              {isCheckIn ? 'Back to Dashboard' : 'Back to Units'}
             </button>
           </div>
         </div>
@@ -143,13 +149,15 @@ function Quiz({ unitId, onComplete, onBack }) {
   }
 
   const question = quizQuestions[currentQuestion];
+  const questionUnit = units.find(u => u.id === question.unit);
+  const accent = isCheckIn ? questionUnit?.color : unit?.color;
 
   return (
     <div className="quiz-container">
       <div className="quiz-header">
         <button className="back-btn" onClick={onBack}>← Back</button>
-        <div className="unit-badge" style={{ backgroundColor: unit?.color }}>
-          {unit?.emoji} Unit {unitId}
+        <div className="unit-badge" style={{ backgroundColor: isCheckIn ? '#3B82F6' : unit?.color }}>
+          {isCheckIn ? '📅 Daily Check-in' : `${unit?.emoji} Unit ${unitId}`}
         </div>
         <div className="quiz-progress">
           {currentQuestion + 1} / {quizQuestions.length}
@@ -161,7 +169,7 @@ function Quiz({ unitId, onComplete, onBack }) {
           className="progress-fill"
           style={{
             width: `${((currentQuestion + 1) / quizQuestions.length) * 100}%`,
-            backgroundColor: unit?.color
+            backgroundColor: accent
           }}
         />
       </div>
@@ -173,7 +181,14 @@ function Quiz({ unitId, onComplete, onBack }) {
       )}
 
       <div className="question-card">
-        <div className="question-number">Question {currentQuestion + 1}</div>
+        <div className="question-number">
+          Question {currentQuestion + 1}
+          {isCheckIn && (
+            <span className="question-unit" style={{ color: questionUnit?.color }}>
+              {' · '}{questionUnit?.emoji} Unit {question.unit}: {questionUnit?.title}
+            </span>
+          )}
+        </div>
         <h3 className="question-text">{question.question}</h3>
 
         <div className="options">

@@ -7,11 +7,13 @@ import StudyGuide from './components/StudyGuide';
 import WrittenPrompt from './components/WrittenPrompt';
 import AchievementPopup from './components/AchievementPopup';
 import { useProgress } from './hooks/useProgress';
+import { pickCheckInQuestions } from './data/checkIn';
 import './App.css';
 
 function App() {
   const [view, setView] = useState('dashboard');
   const [selectedUnit, setSelectedUnit] = useState(null);
+  const [checkInQuestions, setCheckInQuestions] = useState(null);
 
   const {
     progress,
@@ -19,6 +21,7 @@ function App() {
     newAchievement,
     recordQuizResult,
     recordFlashcardStudy,
+    recordCheckIn,
     getOverallAccuracy,
     getUnitAccuracy,
     getWeakestUnits
@@ -49,6 +52,15 @@ function App() {
     setView('written');
   };
 
+  const handleStartCheckIn = () => {
+    setCheckInQuestions(pickCheckInQuestions(progress.unitProgress));
+    setView('checkin');
+  };
+
+  const handleCheckInComplete = (_unitId, _correct, _total, results) => {
+    recordCheckIn(results);
+  };
+
   const handleQuizComplete = (unitId, correct, total) => {
     recordQuizResult(unitId, correct, total);
   };
@@ -75,6 +87,7 @@ function App() {
           progress={progress}
           levelInfo={levelInfo}
           onSelectUnit={handleSelectUnit}
+          onStartCheckIn={handleStartCheckIn}
           getOverallAccuracy={getOverallAccuracy}
           getUnitAccuracy={getUnitAccuracy}
           getWeakestUnits={getWeakestUnits}
@@ -97,6 +110,14 @@ function App() {
         <Quiz
           unitId={selectedUnit}
           onComplete={handleQuizComplete}
+          onBack={handleBack}
+        />
+      )}
+
+      {view === 'checkin' && (
+        <Quiz
+          checkInQuestions={checkInQuestions}
+          onComplete={handleCheckInComplete}
           onBack={handleBack}
         />
       )}

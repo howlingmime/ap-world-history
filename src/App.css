@@ -188,6 +188,65 @@ body {
   font-size: 0.85rem;
 }
 
+/* Daily Check-in */
+.check-in-card {
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius);
+  border-left: 4px solid #3B82F6;
+  padding: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.check-in-card.done {
+  border-left-color: #10B981;
+}
+
+.check-in-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.check-in-info h3 {
+  margin-bottom: 6px;
+}
+
+.check-in-info p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.check-in-side {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.check-in-streak {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.check-in-streak-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.check-in-streak-label {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.question-unit {
+  font-weight: 600;
+}
+
 /* Focus Section */
 .focus-section {
   background: var(--bg-secondary);
