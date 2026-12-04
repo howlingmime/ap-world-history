@@ -1,6 +1,7 @@
 import { units } from '../data/units';
+import { getSetsForUnit } from '../data/stimulusSets';
 
-function UnitMenu({ unitId, onBack, onStartQuiz, onStartFlashcards, onStartGuide, onStartWritten, unitAccuracy }) {
+function UnitMenu({ unitId, onBack, onStartQuiz, onStartSources, onStartFlashcards, onStartGuide, onStartWritten, unitAccuracy }) {
   const unit = units.find(u => u.id === unitId);
 
   if (!unit) {
@@ -40,6 +41,17 @@ function UnitMenu({ unitId, onBack, onStartQuiz, onStartFlashcards, onStartGuide
           </div>
           <div className="option-arrow">→</div>
         </div>
+
+        {getSetsForUnit(unitId).length > 0 && (
+          <div className="menu-option" onClick={() => onStartSources(unitId)}>
+            <div className="option-icon">📜</div>
+            <div className="option-content">
+              <h3>Source Analysis</h3>
+              <p>Exam-style question sets built around primary and secondary sources</p>
+            </div>
+            <div className="option-arrow">→</div>
+          </div>
+        )}
 
         <div className="menu-option" onClick={() => onStartFlashcards(unitId)}>
           <div className="option-icon">🃏</div>

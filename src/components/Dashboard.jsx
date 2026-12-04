@@ -1,7 +1,8 @@
 import { units } from '../data/units';
 import { CHECK_IN_LENGTH, isToday } from '../data/checkIn';
+import { dbqs, DBQ_MAX } from '../data/dbqs';
 
-function Dashboard({ progress, levelInfo, onSelectUnit, onStartCheckIn, getUnitAccuracy, getWeakestUnits }) {
+function Dashboard({ progress, levelInfo, onSelectUnit, onStartCheckIn, onStartDbq, getUnitAccuracy, getWeakestUnits }) {
   const weakestUnits = getWeakestUnits();
   const { checkIns } = progress;
   const checkedInToday = isToday(checkIns.lastDate);
@@ -156,6 +157,37 @@ function Dashboard({ progress, levelInfo, onSelectUnit, onStartCheckIn, getUnitA
         </div>
       </div>
 
+      <div className="dbq-section">
+        <h2>📜 Document-Based Questions</h2>
+        <p className="dbq-section-desc">
+          The DBQ is 25% of your exam score. Write a full essay from 7 documents, then score it on the official 7-point rubric.
+        </p>
+        <div className="dbq-cards">
+          {dbqs.map(dbq => {
+            const unit = units.find(u => u.id === dbq.unit);
+            const best = progress.dbqScores[dbq.id];
+            return (
+              <div
+                key={dbq.id}
+                className="dbq-card"
+                onClick={() => onStartDbq(dbq.id)}
+                style={{ borderTopColor: unit?.color }}
+              >
+                <div className="dbq-card-unit" style={{ color: unit?.color }}>
+                  {unit?.emoji} Unit {dbq.unit} · {unit?.period}
+                </div>
+                <h3>{dbq.title}</h3>
+                <p>{dbq.prompt}</p>
+                <div className="dbq-card-footer">
+                  {best !== undefined ? `Best score: ${best}/${DBQ_MAX}` : 'Not attempted'}
+                  <span className="study-prompt">Start →</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="achievements-preview">
         <h3>🏆 Recent Achievements</h3>
         <div className="achievement-icons">
@@ -172,6 +204,7 @@ function Dashboard({ progress, levelInfo, onSelectUnit, onStartCheckIn, getUnitA
                 century: '💪',
                 historian: '📜',
                 check_in_5: '📅',
+                first_dbq: '🔎',
                 expert: '🎓'
               };
               return (

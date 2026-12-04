@@ -15,3 +15,6 @@ Content lives in `src/data/`:
 - `units.js` — unit metadata, key topics, vocabulary, study tips
 - `questions.js` — multiple-choice questions by unit
 - `writtenPrompts.js` — SAQ/LEQ-style prompts with keyword rubrics
+- `stimulusSets.js` — exam-style source-based MCQ sets, tagged by historical thinking skill
+- `dbqs.js` — document-based questions (7 documents each) and the 7-point DBQ rubric
+- `checkIn.js` — daily check-in question selection

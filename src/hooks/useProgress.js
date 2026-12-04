@@ -22,6 +22,7 @@ const defaultProgress = {
     8: { quizzesTaken: 0, correct: 0, total: 0, flashcardsStudied: 0 },
     9: { quizzesTaken: 0, correct: 0, total: 0, flashcardsStudied: 0 }
   },
+  dbqScores: {}, // best self-scored DBQ result by DBQ id
   checkIns: { completed: 0, streak: 0, lastDate: null, lastCorrect: 0, lastTotal: 0 },
   questionHistory: {} // Track individual question performance
 };
@@ -37,6 +38,7 @@ const achievements = [
   { id: 'century', name: 'Century Club', description: 'Answer 100 questions', icon: '💪', xp: 200 },
   { id: 'historian', name: 'Historian', description: 'Reach level 5', icon: '📜', xp: 250 },
   { id: 'check_in_5', name: 'Daily Habit', description: 'Complete 5 daily check-ins', icon: '📅', xp: 100 },
+  { id: 'first_dbq', name: 'Document Detective', description: 'Complete a DBQ', icon: '🔎', xp: 75 },
   { id: 'expert', name: 'AP Expert', description: 'Reach level 10', icon: '🎓', xp: 500 }
 ];
 
@@ -118,6 +120,9 @@ export function useProgress() {
           break;
         case 'check_in_5':
           unlocked = newProgress.checkIns.completed >= 5;
+          break;
+        case 'first_dbq':
+          unlocked = Object.keys(newProgress.dbqScores).length >= 1;
           break;
         case 'expert':
           unlocked = calculateLevel(newProgress.xp).level >= 10;
@@ -263,6 +268,30 @@ export function useProgress() {
     });
   };
 
+  const recordDbq = (dbqId, score) => {
+    const xpEarned = score * 15;
+    const newStreak = updateStreak();
+
+    setProgress(prev => {
+      const newProgress = {
+        ...prev,
+        streakDays: newStreak,
+        lastStudyDate: new Date().toISOString(),
+        xp: prev.xp + xpEarned,
+        dbqScores: {
+          ...prev.dbqScores,
+          [dbqId]: Math.max(score, prev.dbqScores[dbqId] ?? 0)
+        }
+      };
+
+      const { achievements: newAchievements, bonusXp } = checkAchievements(newProgress);
+      newProgress.achievements = newAchievements;
+      newProgress.xp += bonusXp;
+
+      return newProgress;
+    });
+  };
+
   const resetProgress = () => {
     setProgress(defaultProgress);
     localStorage.removeItem(STORAGE_KEY);
@@ -298,6 +327,7 @@ export function useProgress() {
     recordQuizResult,
     recordFlashcardStudy,
     recordCheckIn,
+    recordDbq,
     resetProgress,
     getOverallAccuracy,
     getUnitAccuracy,

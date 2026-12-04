@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { questions } from '../data/questions';
 import { units } from '../data/units';
+import { pickSourceQuestions, SKILLS } from '../data/stimulusSets';
 import confetti from 'canvas-confetti';
 
 const QUIZ_LENGTH = 10;
@@ -11,14 +12,16 @@ function pickQuestions(unitId) {
   return shuffled.slice(0, Math.min(QUIZ_LENGTH, shuffled.length));
 }
 
-// When checkInQuestions is given, runs as the daily mixed check-in instead of a unit quiz
-function Quiz({ unitId, checkInQuestions, onComplete, onBack }) {
+// When checkInQuestions is given, runs as the daily mixed check-in instead of a unit quiz.
+// With sources, runs the unit's stimulus-based sets (one source, several questions).
+function Quiz({ unitId, checkInQuestions, sources = false, onComplete, onBack }) {
   const isCheckIn = !!checkInQuestions;
+  const pick = () => (sources ? pickSourceQuestions(unitId) : pickQuestions(unitId));
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [showResult, setShowResult] = useState(false);
   const [score, setScore] = useState(0);
-  const [quizQuestions, setQuizQuestions] = useState(() => checkInQuestions || pickQuestions(unitId));
+  const [quizQuestions, setQuizQuestions] = useState(() => checkInQuestions || pick());
   const [results, setResults] = useState([]);
   const [quizComplete, setQuizComplete] = useState(false);
   const [streak, setStreak] = useState(0);
@@ -135,7 +138,7 @@ function Quiz({ unitId, checkInQuestions, onComplete, onBack }) {
               setQuizComplete(false);
               setStreak(0);
               setResults([]);
-              setQuizQuestions(pickQuestions(unitId));
+              setQuizQuestions(pick());
             }}>
               Try Again
             </button>}
@@ -157,7 +160,7 @@ function Quiz({ unitId, checkInQuestions, onComplete, onBack }) {
       <div className="quiz-header">
         <button className="back-btn" onClick={onBack}>← Back</button>
         <div className="unit-badge" style={{ backgroundColor: isCheckIn ? '#3B82F6' : unit?.color }}>
-          {isCheckIn ? '📅 Daily Check-in' : `${unit?.emoji} Unit ${unitId}`}
+          {isCheckIn ? '📅 Daily Check-in' : `${unit?.emoji} Unit ${unitId}${sources ? ' · Sources' : ''}`}
         </div>
         <div className="quiz-progress">
           {currentQuestion + 1} / {quizQuestions.length}
@@ -180,6 +183,17 @@ function Quiz({ unitId, checkInQuestions, onComplete, onBack }) {
         </div>
       )}
 
+      {question.stimulus && (
+        <div className="stimulus-card" style={{ borderLeftColor: accent }}>
+          <div className="stimulus-label">
+            Questions {currentQuestion - question.setIndex + 1}–{currentQuestion - question.setIndex + question.setSize} refer to this source
+          </div>
+          <div className="stimulus-title">{question.stimulus.title}</div>
+          <div className="stimulus-attribution">{question.stimulus.attribution}</div>
+          <blockquote className="stimulus-text">{question.stimulus.text}</blockquote>
+        </div>
+      )}
+
       <div className="question-card">
         <div className="question-number">
           Question {currentQuestion + 1}
@@ -188,6 +202,7 @@ function Quiz({ unitId, checkInQuestions, onComplete, onBack }) {
               {' · '}{questionUnit?.emoji} Unit {question.unit}: {questionUnit?.title}
             </span>
           )}
+          {question.skill && <span className="skill-tag">{SKILLS[question.skill]}</span>}
         </div>
         <h3 className="question-text">{question.question}</h3>
 
