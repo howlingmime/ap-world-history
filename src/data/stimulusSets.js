@@ -64,6 +64,55 @@ export const stimulusSets = [
     ]
   },
 
+  {
+    id: "s1-tlatelolco",
+    unit: 1,
+    source: {
+      title: "Bernal Díaz del Castillo, Spanish soldier, describing the market at Tlatelolco in Tenochtitlan, 1519 (adapted)",
+      attribution: "The True History of the Conquest of New Spain, written c. 1568",
+      text:
+        "When we arrived at the great market place, called Tlatelolco, we were astounded at the number of people and the quantity of merchandise it contained, and at the good order and control that was maintained. Each kind of merchandise was kept by itself and had its fixed place. There were dealers in gold, silver, and precious stones, feathers, cloth, and cacao, and there were slaves brought to be sold. Some of our soldiers who had been in Constantinople and in Rome said that they had never seen a market so well arranged and so large."
+    },
+    questions: [
+      {
+        question: "The market described in the passage most directly reflects which feature of the Mexica (Aztec) state?",
+        options: [
+          "A tribute system that drew goods from conquered peoples into the capital",
+          "A reliance on Spanish silver as currency",
+          "The mit'a system of rotating labor",
+          "A monotheistic religion that discouraged trade"
+        ],
+        correct: 0,
+        skill: "context",
+        explanation: "Tenochtitlan collected tribute such as cloth, cacao, and feathers from subject city-states, and those goods flowed through great markets like Tlatelolco."
+      },
+      {
+        question: "Which aspect of Díaz's background is most important for a historian to consider when using this account?",
+        options: [
+          "He was a Mexica priest defending his own religion",
+          "He wrote decades later as a conquistador, partly to defend the conquest and his own role in it",
+          "He was a merchant who had never traveled outside Spain",
+          "He was an Ottoman envoy comparing the Mexica to Europeans"
+        ],
+        correct: 1,
+        skill: "sourcing",
+        explanation: "Díaz wrote nearly 50 years after the events. His memory may be imperfect, and praising Tenochtitlan's greatness also made the Spanish conquest seem more impressive."
+      },
+      {
+        question: "The soldiers' comparison to Constantinople and Rome is best used as evidence that:",
+        options: [
+          "Mexica cities were smaller than European cities",
+          "Europeans had long-standing trade contacts with Mesoamerica",
+          "Tenochtitlan was a large, highly organized urban center by world standards",
+          "The Mexica had adopted Christianity before 1519"
+        ],
+        correct: 2,
+        skill: "claims",
+        explanation: "Men who had seen major Mediterranean cities judged Tlatelolco larger and better organized, showing the scale of Mexica urban life."
+      }
+    ]
+  },
+
   // Unit 2
   {
     id: "s2-ibn-battuta",
@@ -110,6 +159,55 @@ export const stimulusSets = [
         correct: 2,
         skill: "causation",
         explanation: "Safe roads encouraged merchants in the trans-Saharan gold and salt trade, which was the foundation of Mali's wealth."
+      }
+    ]
+  },
+
+  {
+    id: "s2-marco-polo",
+    unit: 2,
+    source: {
+      title: "Marco Polo, Venetian merchant, describing the Yuan dynasty under Kublai Khan, c. 1298 (adapted)",
+      attribution: "The Travels of Marco Polo",
+      text:
+        "In this city of Khanbaliq is the mint of the Great Khan, who makes his money from the bark of the mulberry tree, cut into pieces of paper and stamped with his seal. He causes all payments on his own account to be made with this paper, and he makes it pass current throughout all his kingdoms. No one dares refuse it on pain of death. And all his subjects receive it without hesitation, because wherever their business may take them, they can spend it again for any merchandise they wish."
+    },
+    questions: [
+      {
+        question: "The practice Polo describes is best understood as a continuation of earlier innovations from which dynasty?",
+        options: [
+          "The Song dynasty",
+          "The Ming dynasty",
+          "The Mughal dynasty",
+          "The Abbasid dynasty"
+        ],
+        correct: 0,
+        skill: "ccot",
+        explanation: "The Song had already developed paper money and 'flying cash.' Mongol Yuan rulers kept many Chinese administrative and economic practices."
+      },
+      {
+        question: "Polo's ability to travel from Venice to the Yuan court was most directly made possible by:",
+        options: [
+          "Portuguese sea routes around Africa",
+          "The relative safety of overland trade under the Pax Mongolica",
+          "The Ming treasure fleets of Zheng He",
+          "The spread of the bubonic plague"
+        ],
+        correct: 1,
+        skill: "causation",
+        explanation: "Mongol control of Eurasia protected Silk Road traders and envoys, which made journeys like Polo's possible."
+      },
+      {
+        question: "Polo's account was most significant in Europe because it:",
+        options: [
+          "Led directly to the Mongol conquest of Western Europe",
+          "Persuaded the Yuan emperors to convert to Christianity",
+          "Increased European interest in Asian wealth, helping to motivate later voyages of exploration",
+          "Ended European demand for Chinese silk"
+        ],
+        correct: 2,
+        skill: "causation",
+        explanation: "Widely read descriptions of Asian riches fed European demand for direct access to Asia. Columbus owned and annotated a copy of Polo's book."
       }
     ]
   },
@@ -481,6 +579,55 @@ export const stimulusSets = [
     ]
   },
 
+  {
+    id: "s7-lenin-imperialism",
+    unit: 7,
+    source: {
+      title: "Vladimir Lenin, Russian revolutionary, Imperialism, the Highest Stage of Capitalism, 1916 (adapted)",
+      attribution: "Chapter 7",
+      text:
+        "Imperialism is capitalism at that stage of development at which the dominance of monopolies and finance capital is established, in which the export of capital has become very important, in which the division of the world among the international trusts has begun, and in which the division of all territories of the globe among the biggest capitalist powers has been completed."
+    },
+    questions: [
+      {
+        question: "Lenin's argument in the passage would most likely have been used to explain the outbreak of which conflict?",
+        options: [
+          "The Opium Wars",
+          "The Seven Years' War",
+          "World War I",
+          "The Korean War"
+        ],
+        correct: 2,
+        skill: "context",
+        explanation: "Writing in 1916, Lenin argued that capitalist powers, having divided the world among themselves, were now fighting each other to redivide it."
+      },
+      {
+        question: "Lenin's interpretation of imperialism differs most from the one in Kipling's \"The White Man's Burden\" in that Lenin:",
+        options: [
+          "Presents empire as a duty to civilize other peoples",
+          "Explains empire as driven by the economic interests of capitalists",
+          "Argues that empires were too weak to control their colonies",
+          "Claims that imperialism had ended by 1900"
+        ],
+        correct: 1,
+        skill: "comparison",
+        explanation: "Kipling justified empire as a moral mission. Lenin saw it as the product of monopolies and banks seeking profits and investment abroad."
+      },
+      {
+        question: "Ideas like those in the passage most directly influenced which later development?",
+        options: [
+          "Anti-colonial movements that combined nationalism with Marxist ideas, such as those in Vietnam",
+          "The Meiji Restoration in Japan",
+          "The rise of mercantilism in Europe",
+          "The Congress of Vienna"
+        ],
+        correct: 0,
+        skill: "causation",
+        explanation: "Leaders such as Ho Chi Minh were drawn to Leninism because it linked the struggle against colonialism to the struggle against capitalism."
+      }
+    ]
+  },
+
   // Unit 8
   {
     id: "s8-nehru",
@@ -522,6 +669,55 @@ export const stimulusSets = [
         correct: 2,
         skill: "ccot",
         explanation: "Nehru helped lead nations that refused to align with either the United States or the Soviet Union."
+      }
+    ]
+  },
+
+  {
+    id: "s8-ho-chi-minh",
+    unit: 8,
+    source: {
+      title: "Ho Chi Minh, Declaration of Independence of the Democratic Republic of Vietnam, September 2, 1945 (adapted)",
+      attribution: "Speech in Hanoi",
+      text:
+        "\"All men are created equal. They are endowed by their Creator with certain unalienable rights; among these are Life, Liberty, and the pursuit of Happiness.\" This immortal statement was made in the Declaration of Independence of the United States of America in 1776. Nevertheless, for more than eighty years, the French imperialists, abusing the standard of Liberty, Equality, and Fraternity, have violated our Fatherland and oppressed our fellow citizens."
+    },
+    questions: [
+      {
+        question: "Ho Chi Minh's decision to quote the U.S. Declaration of Independence was most likely intended to:",
+        options: [
+          "Announce that Vietnam would become a U.S. colony",
+          "Reject all Western political ideas",
+          "Seek American support by using Enlightenment ideals the West itself had proclaimed",
+          "Show support for the restoration of French rule"
+        ],
+        correct: 2,
+        skill: "sourcing",
+        explanation: "By quoting American and French revolutionary ideals, he appealed to the United States and exposed the hypocrisy of French colonial rule."
+      },
+      {
+        question: "Which development most directly followed the declaration described in the passage?",
+        options: [
+          "Peaceful French withdrawal and immediate unification of Vietnam",
+          "A war against France that ended with French defeat at Dien Bien Phu in 1954",
+          "Vietnam's entry into NATO",
+          "The partition of India and Pakistan"
+        ],
+        correct: 1,
+        skill: "causation",
+        explanation: "France tried to reclaim Indochina, and the Viet Minh fought until the French defeat at Dien Bien Phu, which led to the division of Vietnam."
+      },
+      {
+        question: "Ho Chi Minh's path to independence differed most from Nehru's in India in that it:",
+        options: [
+          "Relied on armed struggle and was tied to communism and the Cold War",
+          "Was achieved entirely through negotiation with the colonial power",
+          "Produced a state that joined the Non-Aligned Movement immediately",
+          "Did not involve nationalism"
+        ],
+        correct: 0,
+        skill: "comparison",
+        explanation: "India gained independence through mostly nonviolent mass movements and negotiation. Vietnam's struggle was a long armed conflict that became part of the Cold War."
       }
     ]
   },
@@ -572,6 +768,54 @@ export const stimulusSets = [
         correct: 1,
         skill: "comparison",
         explanation: "Both claim universal rights, but the UDHR explicitly includes all people regardless of race, sex, and other status. In practice, 1789 excluded women and others."
+      }
+    ]
+  },
+  {
+    id: "s9-green-revolution",
+    unit: 9,
+    source: {
+      title: "Practice passage on the Green Revolution",
+      attribution: "Secondary source written for practice, in the style of a modern historian",
+      text:
+        "Beginning in the 1960s, high-yield varieties of wheat and rice, combined with chemical fertilizers, pesticides, and irrigation, sharply increased harvests in Mexico, India, and much of Asia. India, which had feared famine in the mid-1960s, became self-sufficient in grain within little more than a decade. But the gains were uneven. Farmers who could afford seeds, fertilizer, and pumps prospered, while poorer farmers often fell into debt or sold their land, and heavy chemical use and falling water tables left lasting damage in many regions."
+    },
+    questions: [
+      {
+        question: "The developments described in the passage are best understood as an example of:",
+        options: [
+          "Technological innovation that increased food production",
+          "The collapse of global trade after 1945",
+          "The spread of the Columbian Exchange",
+          "Government rejection of science"
+        ],
+        correct: 0,
+        skill: "claims",
+        explanation: "The Green Revolution used new seeds, fertilizers, and irrigation to raise crop yields, helping to feed fast-growing populations."
+      },
+      {
+        question: "Which statement best describes the author's argument about the Green Revolution?",
+        options: [
+          "It had no effect on food supplies",
+          "It raised food production but worsened inequality and caused environmental damage",
+          "It benefited poor farmers more than wealthy ones",
+          "It was limited to Europe and North America"
+        ],
+        correct: 1,
+        skill: "claims",
+        explanation: "The passage credits big increases in harvests, then points to rural debt, land loss, and environmental harm as costs."
+      },
+      {
+        question: "The environmental effects described at the end of the passage are most similar to which other development after 1900?",
+        options: [
+          "The eradication of smallpox",
+          "The decline of the Atlantic slave trade",
+          "The creation of the League of Nations",
+          "Deforestation and pollution that came with rapid industrial and agricultural growth"
+        ],
+        correct: 3,
+        skill: "comparison",
+        explanation: "Like other rapid economic expansion in the 20th century, the Green Revolution put new strain on land, water, and ecosystems."
       }
     ]
   }
