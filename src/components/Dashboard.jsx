@@ -1,8 +1,13 @@
 import { units } from '../data/units';
 import { CHECK_IN_LENGTH, isToday } from '../data/checkIn';
 import { dbqs, DBQ_MAX } from '../data/dbqs';
+import { loadSavedExam } from '../data/practiceExam';
 
-function Dashboard({ progress, levelInfo, onSelectUnit, onStartCheckIn, onStartDbq, getUnitAccuracy, getWeakestUnits }) {
+function Dashboard({ progress, levelInfo, onSelectUnit, onStartCheckIn, onStartDbq, onStartExam, getUnitAccuracy, getWeakestUnits }) {
+  const examHistory = progress.examHistory || [];
+  const lastExam = examHistory[examHistory.length - 1];
+  const bestExam = examHistory.reduce((best, e) => (!best || e.composite > best.composite ? e : best), null);
+  const examInProgress = !!loadSavedExam();
   const weakestUnits = getWeakestUnits();
   const { checkIns } = progress;
   const checkedInToday = isToday(checkIns.lastDate);
@@ -79,6 +84,26 @@ function Dashboard({ progress, levelInfo, onSelectUnit, onStartCheckIn, onStartD
             </button>
           )}
         </div>
+      </div>
+
+      <div className="exam-card" onClick={onStartExam}>
+        <div className="exam-card-info">
+          <h3>🏛️ Full Practice Exam</h3>
+          <p>
+            Six full-length practice tests plus a random mix, in the real format: 55 multiple choice, 3 short
+            answers, a DBQ, and a long essay, with section timers and an estimated AP score (1–5) at the end.
+          </p>
+          {lastExam && (
+            <p className="exam-card-history">
+              Last: <strong>{lastExam.apScore}</strong> ({lastExam.composite}/100)
+              {bestExam && examHistory.length > 1 && <> · Best: <strong>{bestExam.apScore}</strong> ({bestExam.composite}/100)</>}
+              {' · '}{examHistory.length} taken
+            </p>
+          )}
+        </div>
+        <button className="btn btn-primary">
+          {examInProgress ? 'Resume Exam →' : 'Start Exam →'}
+        </button>
       </div>
 
       {weakestUnits.length > 0 && (
@@ -205,6 +230,7 @@ function Dashboard({ progress, levelInfo, onSelectUnit, onStartCheckIn, onStartD
                 historian: '📜',
                 check_in_5: '📅',
                 first_dbq: '🔎',
+                full_exam: '🏛️',
                 expert: '🎓'
               };
               return (

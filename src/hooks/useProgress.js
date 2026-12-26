@@ -23,6 +23,7 @@ const defaultProgress = {
     9: { quizzesTaken: 0, correct: 0, total: 0, flashcardsStudied: 0 }
   },
   dbqScores: {}, // best self-scored DBQ result by DBQ id
+  examHistory: [], // full practice exams: { date, testId, apScore, composite }
   checkIns: { completed: 0, streak: 0, lastDate: null, lastCorrect: 0, lastTotal: 0 },
   questionHistory: {} // Track individual question performance
 };
@@ -39,6 +40,7 @@ const achievements = [
   { id: 'historian', name: 'Historian', description: 'Reach level 5', icon: '📜', xp: 250 },
   { id: 'check_in_5', name: 'Daily Habit', description: 'Complete 5 daily check-ins', icon: '📅', xp: 100 },
   { id: 'first_dbq', name: 'Document Detective', description: 'Complete a DBQ', icon: '🔎', xp: 75 },
+  { id: 'full_exam', name: 'Exam Day', description: 'Finish a full practice exam', icon: '🏛️', xp: 200 },
   { id: 'expert', name: 'AP Expert', description: 'Reach level 10', icon: '🎓', xp: 500 }
 ];
 
@@ -123,6 +125,9 @@ export function useProgress() {
           break;
         case 'first_dbq':
           unlocked = Object.keys(newProgress.dbqScores).length >= 1;
+          break;
+        case 'full_exam':
+          unlocked = (newProgress.examHistory || []).length >= 1;
           break;
         case 'expert':
           unlocked = calculateLevel(newProgress.xp).level >= 10;
@@ -292,6 +297,48 @@ export function useProgress() {
     });
   };
 
+  // result: { apScore, composite, sections, mcqByUnit: { [unit]: { correct, total } }, dbqId, dbqPoints }
+  const recordExam = (result) => {
+    const mcq = result.sections.find(s => s.id === 'mcq');
+    const xpEarned = 150 + mcq.raw * 5;
+    const newStreak = updateStreak();
+
+    setProgress(prev => {
+      const unitProgress = { ...prev.unitProgress };
+      Object.entries(result.mcqByUnit).forEach(([unit, { correct, total }]) => {
+        unitProgress[unit] = {
+          ...unitProgress[unit],
+          correct: unitProgress[unit].correct + correct,
+          total: unitProgress[unit].total + total
+        };
+      });
+
+      const newProgress = {
+        ...prev,
+        totalQuestionsAnswered: prev.totalQuestionsAnswered + mcq.max,
+        correctAnswers: prev.correctAnswers + mcq.raw,
+        streakDays: newStreak,
+        lastStudyDate: new Date().toISOString(),
+        xp: prev.xp + xpEarned,
+        unitProgress,
+        dbqScores: {
+          ...prev.dbqScores,
+          [result.dbqId]: Math.max(result.dbqPoints, prev.dbqScores[result.dbqId] ?? 0)
+        },
+        examHistory: [
+          ...(prev.examHistory || []),
+          { date: new Date().toISOString(), testId: result.testId, apScore: result.apScore, composite: result.composite }
+        ]
+      };
+
+      const { achievements: newAchievements, bonusXp } = checkAchievements(newProgress);
+      newProgress.achievements = newAchievements;
+      newProgress.xp += bonusXp;
+
+      return newProgress;
+    });
+  };
+
   const resetProgress = () => {
     setProgress(defaultProgress);
     localStorage.removeItem(STORAGE_KEY);
@@ -328,6 +375,7 @@ export function useProgress() {
     recordFlashcardStudy,
     recordCheckIn,
     recordDbq,
+    recordExam,
     resetProgress,
     getOverallAccuracy,
     getUnitAccuracy,

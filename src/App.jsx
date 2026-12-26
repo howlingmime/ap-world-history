@@ -6,6 +6,7 @@ import Flashcards from './components/Flashcards';
 import StudyGuide from './components/StudyGuide';
 import WrittenPrompt from './components/WrittenPrompt';
 import Dbq from './components/Dbq';
+import PracticeExam from './components/PracticeExam';
 import AchievementPopup from './components/AchievementPopup';
 import { useProgress } from './hooks/useProgress';
 import { pickCheckInQuestions } from './data/checkIn';
@@ -29,6 +30,7 @@ function App() {
     recordFlashcardStudy,
     recordCheckIn,
     recordDbq,
+    recordExam,
     getOverallAccuracy,
     getUnitAccuracy,
     getWeakestUnits
@@ -69,6 +71,10 @@ function App() {
     setView('dbq');
   };
 
+  const handleStartExam = () => {
+    setView('exam');
+  };
+
   const handleStartCheckIn = () => {
     setCheckInQuestions(pickCheckInQuestions(progress.unitProgress));
     setView('checkin');
@@ -106,6 +112,7 @@ function App() {
           onSelectUnit={handleSelectUnit}
           onStartCheckIn={handleStartCheckIn}
           onStartDbq={handleStartDbq}
+          onStartExam={handleStartExam}
           getOverallAccuracy={getOverallAccuracy}
           getUnitAccuracy={getUnitAccuracy}
           getWeakestUnits={getWeakestUnits}
@@ -148,6 +155,14 @@ function App() {
           dbqId={selectedDbq}
           bestScore={progress.dbqScores[selectedDbq]}
           onComplete={recordDbq}
+          onBack={handleBack}
+        />
+      )}
+
+      {view === 'exam' && (
+        <PracticeExam
+          examHistory={progress.examHistory || []}
+          onComplete={recordExam}
           onBack={handleBack}
         />
       )}

@@ -18,3 +18,5 @@ Content lives in `src/data/`:
 - `stimulusSets.js` — exam-style source-based MCQ sets, tagged by historical thinking skill
 - `dbqs.js` — document-based questions (7 documents each) and the 7-point DBQ rubric
 - `checkIn.js` — daily check-in question selection
+- `practiceExam.js` — full-length practice exam assembly (55 MCQ, 3 SAQ, DBQ, LEQ), timing, and AP score estimate
+- `exams/` — Practice Tests 1–6, fixed full-length exams with their own sources, SAQs, DBQ, and LEQs

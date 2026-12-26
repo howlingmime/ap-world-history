@@ -822,7 +822,7 @@ export const stimulusSets = [
 ];
 
 // Shuffle answer choices so the correct letter isn't predictable
-function shuffleOptions(q) {
+export function shuffleOptions(q) {
   const order = q.options.map((_, i) => i).sort(() => Math.random() - 0.5);
   return {
     ...q,
